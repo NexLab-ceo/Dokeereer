@@ -1,5 +1,8 @@
 cmake_minimum_required(VERSION 3.20)
 project(FlightDeckBridge LANGUAGES CXX)
+if(NOT WIN32)
+  message(FATAL_ERROR "FlightDeckBridge currently targets Windows X-Plane 11 only.")
+endif()
 if(NOT DEFINED XPLANE_SDK)
   message(FATAL_ERROR "Set -DXPLANE_SDK to the X-Plane SDK CHeaders directory")
 endif()
