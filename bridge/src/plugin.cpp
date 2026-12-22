@@ -32,7 +32,14 @@ PLUGIN_API int XPluginStart(char* name,char* sig,char* desc) {
  WSADATA w{}; if(WSAStartup(MAKEWORD(2,2),&w)!=0) return 0;
  sockfd=socket(AF_INET,SOCK_DGRAM,IPPROTO_UDP); if(sockfd==INVALID_SOCKET) return 0;
  BOOL yes=TRUE; setsockopt(sockfd,SOL_SOCKET,SO_BROADCAST,(const char*)&yes,sizeof(yes));
- destination.sin_family=AF_INET; destination.sin_port=htons(flightdeck::kTelemetryPort); destination.sin_addr.s_addr=INADDR_BROADCAST;
+ destination.sin_family=AF_INET;
+ destination.sin_port=htons(flightdeck::kTelemetryPort);
+#ifndef FLIGHTDECK_TABLET_IP
+#define FLIGHTDECK_TABLET_IP "255.255.255.255"
+#endif
+ if(inet_pton(AF_INET, FLIGHTDECK_TABLET_IP, &destination.sin_addr)!=1) {
+   closesocket(sockfd); sockfd=INVALID_SOCKET; WSACleanup(); return 0;
+ }
  ias=XPLMFindDataRef("sim/flightmodel/position/indicated_airspeed");
  alt=XPLMFindDataRef("sim/flightmodel/position/elevation");
  hdg=XPLMFindDataRef("sim/flightmodel/position/psi");
