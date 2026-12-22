@@ -19,20 +19,27 @@ data class FlightTelemetry(
 
 object TelemetryParser {
     fun parse(raw: String): FlightTelemetry? {
+        if (raw.length > 8192) return null
         return try {
             val root = JSONObject(raw)
             if (root.optInt("v") != 1 || root.optString("type") != "telemetry") return null
             val data = root.optJSONObject("data") ?: return null
             FlightTelemetry(
-                data.number("ias_kt"), data.number("altitude_ft"),
-                data.number("heading_deg"), data.number("pitch_deg"),
-                data.number("roll_deg"), data.number("vertical_speed_fpm")
+                data.number("ias_kt", 0.0, 1000.0),
+                data.number("altitude_ft", -2000.0, 60000.0),
+                data.number("heading_deg", 0.0, 360.0),
+                data.number("pitch_deg", -90.0, 90.0),
+                data.number("roll_deg", -180.0, 180.0),
+                data.number("vertical_speed_fpm", -20000.0, 20000.0)
             )
         } catch (_: Exception) { null }
     }
 
-    private fun JSONObject.number(key: String): Double? =
-        if (!has(key) || isNull(key)) null else optDouble(key).takeIf { it.isFinite() }
+    private fun JSONObject.number(key: String, min: Double, max: Double): Double? {
+        if (!has(key) || isNull(key)) return null
+        val value = optDouble(key, Double.NaN)
+        return value.takeIf { it.isFinite() && it in min..max }
+    }
 }
 
 class TelemetryClient(private val port: Int = 49050) {
