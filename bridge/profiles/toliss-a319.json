@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "toliss-a319",
+  "display_name": "ToLiss A319",
+  "simulator": "X-Plane 11",
+  "aircraft_match": {
+    "mode": "manual-until-verified",
+    "expected_vendor": "ToLiss",
+    "expected_family": "A319",
+    "notes": "Do not auto-activate until the installed ToLiss A319 version is confirmed."
+  },
+  "capabilities": {
+    "generic_telemetry": true,
+    "airbus_fcu": false,
+    "mcdu_display": false,
+    "mcdu_input": false,
+    "ecam": false,
+    "radios": false,
+    "transponder": false,
+    "systems": false,
+    "pilot_commands": false
+  },
+  "datarefs": {},
+  "commands": [],
+  "verification": {
+    "status": "discovery-required",
+    "reason": "ToLiss A319-specific DataRefs and commands must be enumerated from the installed aircraft and verified in X-Plane 11 before controls are enabled."
+  }
+}
