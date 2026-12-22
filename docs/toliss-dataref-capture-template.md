@@ -1,6 +1,6 @@
 # ToLiss DataRef capture template
 
-Use this template while ToLiss A320 is loaded in X-Plane 11 and DataRefTool is open.
+Use this template while ToLiss A319 is loaded in X-Plane 11 and DataRefTool is open.
 
 | Function | Exact DataRef / command | Type | Unit / values | Read/write | Verified in sim? |
 |---|---|---|---|---|---|
