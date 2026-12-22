@@ -28,3 +28,15 @@ class TelemetryParserTest {
         assertNull(result.altitudeFt)
     }
 }
+
+    @Test fun rejectsOutOfRangeValues() {
+        val result = TelemetryParser.parse("""{"v":1,"type":"telemetry","data":{"ias_kt":-5,"heading_deg":900,"pitch_deg":2}}""")
+        assertNotNull(result)
+        assertNull(result!!.iasKt)
+        assertNull(result.headingDeg)
+        assertEquals(2.0, result.pitchDeg!!, 0.001)
+    }
+
+    @Test fun rejectsOversizedPayload() {
+        assertNull(TelemetryParser.parse(" ".repeat(8193)))
+    }
