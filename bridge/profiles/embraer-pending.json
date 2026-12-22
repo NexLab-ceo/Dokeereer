@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "id": "embraer-pending",
+  "display_name": "Embraer (model not identified)",
+  "aircraft_match": { "mode": "disabled" },
+  "capabilities": {}, "datarefs": {}, "commands": [],
+  "verification": { "status": "blocked", "reason": "Exact Embraer aircraft model and add-on version required before mapping" }
+}
