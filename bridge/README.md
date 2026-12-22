@@ -1,31 +1,41 @@
-# Windows Bridge setup
+# FlightDeck X-Plane 11 Bridge
 
-## Current scope
-The plugin is an initial generic telemetry sender. It broadcasts IAS, altitude, heading, pitch, roll and vertical speed to UDP port 49050 on the local network at 10 Hz.
+This is a Windows x64 X-Plane plugin source project. It requires the official X-Plane SDK; the SDK is not vendored in this repository.
 
-It does **not** yet receive control commands, expose aircraft-specific controls, or implement Zibo/A320/Embraer mappings. The Android controls remain intentionally locked.
+## Build
 
-## Build prerequisites
-- X-Plane 11
-- Official X-Plane Plugin SDK headers (XPLM)
-- Windows 10/11 and a C++17 compiler (Visual Studio 2022 recommended)
-- CMake 3.20+
+Install Visual Studio Build Tools with the C++ workload and CMake 3.20+.
 
-Configure with the SDK's CHeaders directory:
 ```powershell
-cmake -S bridge -B bridge/build -A x64 -DXPLANE_SDK="C:/X-Plane SDK/CHeaders"
-cmake --build bridge/build --config Release
+cmake -S bridge -B build -DXPLANE_SDK="C:/X-Plane SDK/CHeaders" -DFLIGHTDECK_TABLET_IP="192.168.1.50"
+cmake --build build --config Release
 ```
 
-Place the resulting `FlightDeckBridge.xpl` in:
-`X-Plane 11/Resources/plugins/FlightDeckBridge/64/`
+Replace the example IPv4 address with the tablet's address on the same LAN. To use IPv4 broadcast instead, omit `FLIGHTDECK_TABLET_IP` or set it to `255.255.255.255`. Broadcast can be blocked by Wi-Fi access points; unicast is generally more reliable.
 
-Restart X-Plane and confirm the plugin is enabled in Plugin Admin.
+The resulting `FlightDeckBridge.xpl` must be installed in an X-Plane plugin directory, for example:
 
-## Network
-Connect the Windows PC and Android tablet to the same trusted Wi-Fi network. Allow X-Plane through Windows Firewall for private networks and permit outbound UDP broadcast to port 49050. Avoid public Wi-Fi networks.
+`X-Plane 11/Resources/plugins/FlightDeckBridge/64/win.xpl`
 
-The plugin uses broadcast, so some routers/APs with client isolation or broadcast filtering may block packets. In that case, the next iteration should add a configurable tablet IP.
+Create the directory structure expected by your X-Plane SDK/plugin packaging setup and place the built binary as `win.xpl`.
 
-## Safety and compatibility
-Generic DataRefs are not a substitute for aircraft-specific values. Validate displayed values in the simulator before relying on them. No flight-control writes are currently implemented.
+## Current behavior
+
+- Registers a flight-loop callback at approximately 10 Hz.
+- Reads generic simulator IAS, altitude, heading, pitch, roll and vertical speed DataRefs.
+- Converts IAS to knots and altitude to feet.
+- Sends protocol v1 JSON telemetry to tablet UDP port 49050.
+- Does not receive or execute control commands.
+- Does not yet load aircraft profile manifests at runtime.
+
+## Before using
+
+1. Confirm the tablet and PC are on the same trusted private network.
+2. Allow the X-Plane process through Windows Firewall for outbound UDP.
+3. Allow inbound UDP 49050 on the tablet if Android or a firewall prompts.
+4. Verify each generic value against the aircraft's own instruments.
+5. Check X-Plane's `Log.txt` if the plugin does not load.
+
+See [network setup](../docs/network-setup.md) and [verification checklist](../docs/verification-checklist.md).
+
+This bridge is experimental and is not a certified flight instrument.
