@@ -1,8 +1,8 @@
-# ToLiss A320 adapter — X-Plane 11
+# ToLiss A319 adapter — X-Plane 11
 
 ## Scope
 
-This adapter is dedicated to the ToLiss A320. It is separate from the generic X-Plane profile and the Zibo 737 adapter.
+This adapter is dedicated to the ToLiss A319. It is separate from the generic X-Plane profile and the Zibo 737 adapter.
 
 Planned pages:
 - FCU: selected speed, heading/track, altitude, vertical mode and managed/selected state.
@@ -19,7 +19,7 @@ ToLiss aircraft expose custom namespaces commonly beginning with:
 
 These are namespaces, not a promise that a particular DataRef exists in every version. Do not copy guessed names into the adapter.
 
-Use DataRefTool while the ToLiss A320 is loaded:
+Use DataRefTool while the ToLiss A319 is loaded:
 1. Open DataRefTool in X-Plane 11.
 2. Filter for `AirbusFBW/` and `toliss_airbus/`.
 3. Record exact names, types, current values, units and whether each value changes when the corresponding cockpit control is operated.
@@ -43,7 +43,7 @@ A community ToLiss CDU display integration exists for X-Plane and uses ToLiss CD
 
 ## Required test evidence
 
-- Exact ToLiss A320 variant and version.
+- Exact ToLiss A319 variant and version.
 - DataRefTool export or screenshots for the required pages.
 - X-Plane Log.txt from a session with the aircraft loaded.
 - A mapping table containing path, type, unit, access mode, verification notes and source.
