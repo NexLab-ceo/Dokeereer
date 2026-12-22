@@ -23,7 +23,7 @@ Unknown or mismatched aircraft versions remain in generic read-only mode.
 |---|---|---|
 | Generic X-Plane 11 | Read-only foundation | Simulator DataRefs only |
 | Zibo 737 | Pending verification | Custom FMC/MCP/radio mappings must be checked against installed Zibo version |
-| ToLiss A320 | Discovery profile added | Exact variant/version and DataRefs still need verification |
+| ToLiss A319 | Discovery profile added | Exact variant/version and DataRefs still need verification |
 | Embraer | Pending identification | Exact aircraft model/add-on is not yet known |
 
 ## Implementation order
@@ -39,5 +39,5 @@ Unknown or mismatched aircraft versions remain in generic read-only mode.
 No adapter may autonomously change heading, altitude, speed, route, thrust, or configuration. Loss of connection disables command transmission. Never infer a command from a label or a similar aircraft's mapping.
 
 
-## ToLiss A320
-See [ToLiss adapter discovery](toliss-a320-adapter.md) and [DataRef capture template](toliss-dataref-capture-template.md). The profile remains read-only until exact mappings are verified.
+## ToLiss A319
+See [ToLiss adapter discovery](toliss-a319-adapter.md) and [DataRef capture template](toliss-dataref-capture-template.md). The profile remains read-only until exact mappings are verified.
