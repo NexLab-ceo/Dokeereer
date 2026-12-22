@@ -1,0 +1,18 @@
+{
+  "profile_schema": 1,
+  "aircraft_id": "replace-with-stable-id",
+  "display_name": "Replace with aircraft name",
+  "simulator": "X-Plane 11",
+  "verified_aircraft_version": null,
+  "telemetry": {
+    "ias_kt": { "dataref": null, "unit": "kt", "access": "read" },
+    "altitude_ft": { "dataref": null, "unit": "ft", "access": "read" },
+    "heading_deg": { "dataref": null, "unit": "deg", "access": "read" }
+  },
+  "commands": [],
+  "verification": {
+    "source": null,
+    "tested_in_simulator": false,
+    "notes": "Do not enable this profile until every DataRef and command has been verified."
+  }
+}
