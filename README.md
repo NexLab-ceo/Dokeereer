@@ -21,7 +21,8 @@ Android cockpit companion for X-Plane 11 on Windows. The tablet and simulator PC
 ## Aircraft profiles
 - Generic X-Plane 11 is the read-only fallback.
 - Zibo 737 has a disabled profile manifest awaiting version-specific DataRef verification.
-- A320 and Embraer manifests are intentionally blocked until the exact add-ons/models are identified.
+- ToLiss A320 has a dedicated discovery profile; aircraft-specific controls remain disabled pending exact version and DataRef verification.
+- Embraer manifest remains blocked until the exact model/add-on is identified.
 - No aircraft-specific controls are enabled.
 
 See [aircraft adapter architecture](docs/aircraft-adapters.md).
@@ -58,3 +59,5 @@ Replace the example address with the tablet's actual LAN IPv4 address. Leave the
 - Reserved control channel: UDP 49051 (not implemented)
 
 Do not use the app as a certified flight instrument or as a substitute for the aircraft's own displays.
+
+ToLiss mapping workflow: [adapter guide](docs/toliss-a320-adapter.md) · [DataRef capture template](docs/toliss-dataref-capture-template.md)
