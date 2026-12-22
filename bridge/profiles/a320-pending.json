@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "id": "a320-pending",
+  "display_name": "A320 (add-on not identified)",
+  "aircraft_match": { "mode": "disabled" },
+  "capabilities": {}, "datarefs": {}, "commands": [],
+  "verification": { "status": "blocked", "reason": "Exact A320 add-on and version required before mapping" }
+}
