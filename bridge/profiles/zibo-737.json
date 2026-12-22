@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "id": "zibo-737",
+  "display_name": "Zibo 737",
+  "aircraft_match": { "mode": "manual-or-verified-fingerprint", "description": "Do not activate until the installed Zibo version is identified and mappings are verified" },
+  "capabilities": { "telemetry": false, "pfd": false, "mcp": false, "cdu": false, "radios": false, "engines": false },
+  "datarefs": {},
+  "commands": [],
+  "verification": { "status": "mapping-required", "reason": "No Zibo-specific DataRefs or commands are enabled until verified against the installed aircraft version" }
+}
