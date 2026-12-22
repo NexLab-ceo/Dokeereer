@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "id": "generic-xplane11",
+  "display_name": "Generic X-Plane 11",
+  "aircraft_match": { "mode": "fallback", "description": "Used when no verified aircraft-specific adapter matches" },
+  "capabilities": { "telemetry": true, "pfd": true, "mfd": false, "radios": false, "autopilot_controls": false, "fms": false },
+  "datarefs": {
+    "ias": { "path": "sim/flightmodel/position/indicated_airspeed", "type": "float", "unit": "m/s", "output_unit": "kt", "scale": 1.943844 },
+    "altitude": { "path": "sim/flightmodel/position/elevation", "type": "float", "unit": "m", "output_unit": "ft", "scale": 3.28084 },
+    "heading": { "path": "sim/flightmodel/position/psi", "type": "float", "unit": "deg" },
+    "pitch": { "path": "sim/flightmodel/position/theta", "type": "float", "unit": "deg" },
+    "roll": { "path": "sim/flightmodel/position/phi", "type": "float", "unit": "deg" },
+    "vertical_speed": { "path": "sim/flightmodel/position/vh_ind_fpm", "type": "float", "unit": "ft/min" }
+  },
+  "commands": [],
+  "verification": { "status": "needs-in-simulator-verification", "xplane_major": 11 }
+}
