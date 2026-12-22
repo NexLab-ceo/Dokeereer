@@ -15,3 +15,7 @@ Pilot command:
 
 Validate version, type, sequence and all writable ranges. Unknown commands are rejected.
 Aircraft-specific commands are exposed only by the matching profile. No autonomous flight-control actions.
+
+
+## Implementation status
+The current bridge sends generic telemetry only. The Android app listens on UDP 49050. UDP 49051 is reserved for future pilot-initiated control requests; no command receiver or aircraft control writes are implemented yet. Do not send control datagrams until a validated aircraft profile is available.
