@@ -18,16 +18,18 @@ data class FlightTelemetry(
 )
 
 object TelemetryParser {
-    fun parse(raw: String): FlightTelemetry? = try {
-        val root = JSONObject(raw)
-        if (root.optInt("v") != 1 || root.optString("type") != "telemetry") return null
-        val data = root.optJSONObject("data") ?: return null
-        FlightTelemetry(
-            data.number("ias_kt"), data.number("altitude_ft"),
-            data.number("heading_deg"), data.number("pitch_deg"),
-            data.number("roll_deg"), data.number("vertical_speed_fpm")
-        )
-    } catch (_: Exception) { null }
+    fun parse(raw: String): FlightTelemetry? {
+        return try {
+            val root = JSONObject(raw)
+            if (root.optInt("v") != 1 || root.optString("type") != "telemetry") return null
+            val data = root.optJSONObject("data") ?: return null
+            FlightTelemetry(
+                data.number("ias_kt"), data.number("altitude_ft"),
+                data.number("heading_deg"), data.number("pitch_deg"),
+                data.number("roll_deg"), data.number("vertical_speed_fpm")
+            )
+        } catch (_: Exception) { null }
+    }
 
     private fun JSONObject.number(key: String): Double? =
         if (!has(key) || isNull(key)) null else optDouble(key).takeIf { it.isFinite() }
