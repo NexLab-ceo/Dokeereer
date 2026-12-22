@@ -13,7 +13,7 @@ It does **not** yet receive control commands, expose aircraft-specific controls,
 
 Configure with the SDK's CHeaders directory:
 ```powershell
-cmake -S bridge -B bridge/build -DXPLANE_SDK="C:/X-Plane SDK/CHeaders"
+cmake -S bridge -B bridge/build -A x64 -DXPLANE_SDK="C:/X-Plane SDK/CHeaders"
 cmake --build bridge/build --config Release
 ```
 
